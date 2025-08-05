@@ -1,0 +1,78 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+   Este CSS debería ir en tu archivo 'input.css'
+   después de las directivas @tailwind, o en un archivo CSS separado
+   enlazado *después* de tu CSS de Tailwind en el HTML.
+*/
+
+.hero {
+    /* Establece una altura mínima para que el contenido no colapse */
+    min-height: 100vh; /* Para que ocupe toda la altura de la ventana visible */
+    
+    /* Fondo con la imagen del patrón */
+    background-image: url('../img/hero-pattern.png'); /* <--- ¡IMPORTANTE: Cambia esta ruta a la de tu imagen! */
+    background-size: cover; /* Ajusta la imagen para cubrir todo el elemento */
+    background-position: center; /* Centra la imagen de fondo */
+    background-repeat: no-repeat; /* Evita que la imagen se repita si no cubre todo */
+    
+    /* Un color de fondo de respaldo si la imagen no carga o para transiciones */
+    background-color: #1A2E5B; /* Un azul oscuro similar al de tu imagen */
+}
+
+    
+
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+.fade-in {
+    opacity: 0; /* Empieza invisible */
+    animation: fadeIn 0.8s ease-out forwards; /* Duración, timing, se mantiene al final */
+}
+
+/* Para una animación de aparecer y deslizarse hacia arriba (como en el Hero, pero ahora la usaremos con JS para otras secciones) */
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+.slide-up {
+    opacity: 0; /* Empieza invisible y un poco abajo */
+    transform: translateY(20px); /* Estado inicial para la animación */
+    transition: none; /* Asegúrate de que no haya una transición inicial que interfiera */
+    animation: slideUp 0.8s ease-out forwards;
+}
+
+
+.card-hover {
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+}
+
+.card-hover:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+} 
+
+.timeline-item[aria-selected="true"] {
+    border-width: 2px; /* Añade un borde de 2px */
+    border-color: #FFFFFF; /* Color blanco */
+    /* Puedes añadir shadow-lg para que resalte más, o un scale para efecto */
+    /* transform: scale(1.05); */
+    /* transition: transform 0.3s ease-in-out; */ /* Si quieres que el scale sea animado */
+}
+
+/* Asegúrate de que los botones por defecto no tengan un border-width para evitar que se vean encogidos o con bordes grises */
+/* Puedes añadir esto si notas que los botones no seleccionados tienen un borde que no quieres */
+.timeline-item {
+    border-width: 0px; /* Por defecto, sin borde */
+    /* Asegúrate de que transition-all en el HTML cubra border-width si lo animas */
+}
